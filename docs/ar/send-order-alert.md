@@ -27,3 +27,18 @@
 ## الفلو المعتاد
 
 **New Order** (تريجر) ← **Send Order Alert** ← خلاص. اربط حقول التريجر `customer_phone` و`order_id` و`total` و`currency` و`store_name` و`items` في الحقول المقابلة.
+
+## قالب عربي جاهز
+
+انسخ ده في حقل «Message template» لو عملاؤك بيتكلموا عربي:
+
+```
+أهلاً {customer_name}،
+
+وصلك طلب رقم {order_id} من {store_name}.
+الإجمالي: {order_total} {currency}
+
+هنبلغك أول ما الطلب يتحرك.
+```
+
+واتساب بيتعامل مع اتجاه النص لوحده، فمش محتاج تضيف أي حاجة للاتجاه.

@@ -34,9 +34,20 @@ export function renderOrderMessage(template: string | undefined, values: OrderAl
   for (const [placeholder, value] of Object.entries(replacements)) {
     message = message.split(placeholder).join(value);
   }
-  // A placeholder with no value can leave a double space or a trailing space behind.
-  return message
-    .replace(/[ \t]{2,}/g, ' ')
-    .replace(/[ \t]+\n/g, '\n')
+  // A placeholder with no value leaves a gap behind. Without this cleanup a customer reads
+  // "We received your order TEST-1001 from ." - the words are right, the sentence is broken.
+  const lines = message.split('\n').map((line) => {
+    const tightened = line
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/[ \t]+([.,;:!?])/g, '$1')
+      // "your order TEST-1001 from." reads as broken English once the store name is gone.
+      .replace(/\s+(from|on|at|by|for|in)\s*([.,;:!?])/gi, '$2')
+      .trim();
+    // A line that is now only punctuation carries no meaning for the customer.
+    return /^[.,;:!?\-\s]*$/.test(tightened) ? '' : tightened;
+  });
+  return lines
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
     .trim();
 }

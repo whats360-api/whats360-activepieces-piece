@@ -49,7 +49,26 @@ test('a missing value leaves nothing visible in the message', () => {
   const message = renderOrderMessage('Hi {customer_name}, total {order_total} {currency}.', {
     customerName: 'Test Customer',
   });
-  assert.equal(message, 'Hi Test Customer, total .');
+  assert.equal(message, 'Hi Test Customer, total.');
+});
+
+test('an empty field never leaves a broken sentence or a stray line', () => {
+  const message = renderOrderMessage(
+    'We received your order {order_id} from {store_name}.\nTotal: {order_total} {currency}\n\n{items}',
+    { orderId: 'TEST-1001' },
+  );
+  assert.equal(message, 'We received your order TEST-1001.\nTotal:');
+  assert.doesNotMatch(message, /\s[.,]/);
+});
+
+test('an Arabic template keeps its direction and its placeholders', () => {
+  const message = renderOrderMessage(
+    'أهلاً {customer_name}،\n\nوصلك طلب رقم {order_id} من {store_name}.\nالإجمالي: {order_total} {currency}',
+    { customerName: 'عميل تجريبي', orderId: 'TEST-1001', orderTotal: '250.00', currency: 'EGP', storeName: 'متجر تجريبي' },
+  );
+  assert.match(message, /^أهلاً عميل تجريبي،/);
+  assert.match(message, /TEST-1001/);
+  assert.doesNotMatch(message, /\{[a-z_]+\}/);
 });
 
 test('the same failure always produces the same message', () => {

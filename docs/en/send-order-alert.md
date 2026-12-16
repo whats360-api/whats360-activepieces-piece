@@ -31,3 +31,18 @@ automatic retry: a resend after a timeout could deliver a second message.
 
 **New Order** (trigger) → **Send Order Alert** → done. Map the trigger's `customer_phone`,
 `order_id`, `total`, `currency`, `store_name` and `items` into the matching fields.
+
+## A ready Arabic template
+
+Paste this into **Message template** when the customer writes in Arabic:
+
+```
+أهلاً {customer_name}،
+
+وصلك طلب رقم {order_id} من {store_name}.
+الإجمالي: {order_total} {currency}
+
+هنبلغك أول ما الطلب يتحرك.
+```
+
+WhatsApp handles the text direction itself; nothing has to be added for right-to-left.
