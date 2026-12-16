@@ -1,0 +1,42 @@
+{
+  "name": "@whats360/piece-whats360",
+  "version": "0.1.0",
+  "description": "WhatsApp order alerts through your own Whats360 account: send a text or media message, read the device status, and start a flow from a store order webhook.",
+  "main": "./src/index.js",
+  "files": [
+    "src/index.js",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/",
+    "guard": "sh scripts/pii-guard.sh",
+    "pack": "npm pack --pack-destination dist"
+  },
+  "keywords": [
+    "activepieces",
+    "whatsapp",
+    "whats360",
+    "order-alerts",
+    "notifications"
+  ],
+  "author": "Whats360 <info@whats360.live>",
+  "license": "MIT",
+  "homepage": "https://github.com/whats360-api/whats360-activepieces-piece#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whats360-api/whats360-activepieces-piece.git"
+  },
+  "bugs": {
+    "url": "https://github.com/whats360-api/whats360-activepieces-piece/issues"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@activepieces/pieces-common": "^0.12.5",
+    "@activepieces/pieces-framework": "^0.32.0",
+    "@activepieces/shared": "^0.96.2",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3"
+  }
+}

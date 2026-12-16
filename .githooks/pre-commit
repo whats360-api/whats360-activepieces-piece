@@ -1,0 +1,5 @@
+#!/bin/sh
+# Enable with: git config core.hooksPath .githooks
+# The gate reads PII_BANNED_NUMBERS or the file named by PII_BANNED_FILE when they are set; the
+# structural rules (any phone number outside the allow-list, any token-shaped value) always run.
+exec sh "$(dirname "$0")/../scripts/pii-guard.sh" .

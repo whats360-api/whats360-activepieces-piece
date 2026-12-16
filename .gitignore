@@ -1,0 +1,4 @@
+node_modules/
+test/lib.bundle.js
+*.log
+.vault/

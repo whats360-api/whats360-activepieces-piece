@@ -1,0 +1,33 @@
+{
+  "comment": "What may appear in a published artifact. Anything else that looks like a phone number, an email address, an internal host or a secret fails the gate. The personal number is never listed here: it is banned by not being allowed.",
+  "phone_numbers": [
+    "201030741766"
+  ],
+  "fake_phone_numbers": [
+    "201000000000",
+    "201000000001",
+    "201000000002",
+    "201000000003",
+    "201000000009",
+    "02010000000"
+  ],
+  "email_domains": [
+    "whats360.live",
+    "example.com",
+    "example.org"
+  ],
+  "hosts": [
+    "whats360.live",
+    "raw.githubusercontent.com",
+    "github.com",
+    "registry.npmjs.org",
+    "www.npmjs.com",
+    "activepieces.com",
+    "www.activepieces.com",
+    "cdn.activepieces.com"
+  ],
+  "secret_placeholders": [
+    "invalid-token-for-test",
+    "test-secret"
+  ]
+}
