@@ -103,3 +103,21 @@
 | سبب الرفض | الإصدار 0.1.0 اتسجّل بالفعل من تشغيل الـCI الأول (49789401725)، والحزمة في مرحلة المعالجة عند npm: الـPUT بيقول موجود، والـGET لسه بيرجع 404 |
 | يعني إيه | مفيش حاجة نعملها غير الانتظار. إعادة النشر بنفس الإصدار مستحيلة، وإصدار جديد بنفس الاسم مش هينفع قبل ما الحزمة تخلص معالجة |
 | المتابعة | فحص دوري كل 10 دقايق على الـregistry. أول ما يظهر، بيتحدّث الجدول فوق بتاريخ النشر ولينك الصفحة |
+
+### طريقة النشر من الآن (قرار المستخدم، 16 ديسمبر 2026، 1:53 م)
+
+الـworkflow المؤقت اللي كان في مستودع n8n اتمسح (كوميت 39aa29c). السبب: مستودع n8n عام، ومش عايزين أي مسار نشر بيسحب من مستودع تاني هناك.
+
+القاعدة الجديدة: أي نشر أو تحديث للـpiece بيتم بتوكن الخزنة «npm token - Whats360» من مستودع whats360-activepieces-piece نفسه، أو من الساندبوكس. مفيش توكن في أي مستودع.
+
+```sh
+# من الساندبوكس: التوكن من الخزنة، مقروء جوه الأمر، ومش بيتطبع
+tools vault write-file --name "npm token - Whats360" --key password --return-channel slack
+printf '//registry.npmjs.org/:_authToken=%s\n' "$(cat <path-from-the-command-above>)" > /tmp/npmrc
+chmod 600 /tmp/npmrc
+npm run build && node scripts/export-entity.mjs && npm run pack
+NPM_CONFIG_USERCONFIG=/tmp/npmrc npm publish ./dist/whats360-piece-whats360-<version>.tgz --access public
+rm -f /tmp/npmrc
+```
+
+قبل النشر: لازم إصدار جديد في package.json (npm بيرفض إعادة نشر نفس الإصدار)، والبوابة لازم تعدّي على الـtarball.
