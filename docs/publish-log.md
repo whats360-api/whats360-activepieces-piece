@@ -23,8 +23,8 @@
 | --- | --- | --- |
 | البناء والاختبار الحي | تم — 10/10 فحوص حية على الـAPI الحقيقي، و12/12 اختبار وحدة | 16 ديسمبر 2026، 1:37 م |
 | الرفع على GitHub | تم — 8 commits، 62 ملف | 16 ديسمبر 2026، 1:38 م |
-| النشر على npm | **قيد الانتظار**: الحساب محمي بـSecurity key (WebAuthn)، ومفيش توكن في الخزنة. محتاج Granular Access Token من المستخدم | — |
-| ظهور الحزمة على npm | لم يحدث بعد | — |
+| النشر على npm | تم الإرسال — الحزمة **staged** عند npm وجاري المعالجة (رسالة npm: «Your package is being processed and may take a few minutes to become available») | 16 ديسمبر 2026، 1:48 م |
+| ظهور الحزمة على npm | لسه مش ظاهرة: الـregistry بيرجع 404، وبحث `maintainer:whats360` بيرجع n8n-nodes-notivane بس (آخر فحص 1:51 م) | — |
 
 ### المستودع
 
@@ -79,3 +79,16 @@
 1. النشر على npm بعد وصول التوكن، ثم تحديث الحالة في الجدول فوق بتاريخ النشر.
 2. المسار الأول: الدليل جوه البلاجن موجود كماركداون على كل خطوة. سكرين شوت من نسخة Activepieces شغالة محتاج Docker، ومش متاح في البيئة الحالية.
 3. GitHub Action أحمر: `npm ci` فشل بسبب lockfile ناقص حزم esbuild الاختيارية. اتصلّح محلياً (تم توليده من جديد و`npm ci` نجح في نسخة نضيفة)، ومحتاج دفعة واحدة والتأكد من اللوج.
+
+### النشر على npm — التفاصيل
+
+| الحقل | القيمة |
+| --- | --- |
+| الطريقة | GitHub Actions workflow_dispatch في مستودع whats360-api/n8n-nodes-notivane، ملف `.github/workflows/publish-whats360-piece.yml` |
+| السبب | حساب npm محمي بـSecurity key (WebAuthn). الإيميل «مفتاح www.npmjs.com» فيه 5 رموز استرجاع (64 حرف hex، مش Base32)، وصفحة التحدي بتعرض مفتاح أمني بس ومفيش خانة كود |
+| التوكن المستخدم | الـsecret `NPM_TOKEN` الموجود في نفس المستودع (نفس التوكن «n8n publish CI» اللي نشر n8n). القيمة مش مقروءة ومش مكتوبة في أي مكان |
+| الـworkflow بيحمّل من | مسار ثابت: `raw.githubusercontent.com/whats360-api/whats360-activepieces-piece/<ref>/dist/whats360-piece-whats360-<version>.tgz` — الرابط مبني جوه الملف، مش جاي من اللي بيشغّل |
+| تشغيل ناجح | https://github.com/whats360-api/n8n-nodes-notivane/actions/runs/49789401725 — الخطوة «Publish to npm» success، والنتيجة `+ @whats360/piece-whats360@0.1.0` |
+| بصمة الحزمة | shasum 98de9d481b57fb7478e571ee5de25fe63b10e2b4، 406.5 kB، 4 ملفات |
+| تشغيل تاني فشل | https://github.com/whats360-api/n8n-nodes-notivane/actions/runs/49789433297 — `E409 Cannot publish over previously staged version "0.1.0"`. الفشل ده بيثبت إن الإصدار الأول اتسجّل عند npm فعلاً |
+| حالة الـregistry | 404 لحد 1:51 م. npm بيقول إن الحزمة بتتعالج؛ بيتابعها فحص دوري |

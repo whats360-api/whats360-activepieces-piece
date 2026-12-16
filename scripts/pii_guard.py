@@ -115,6 +115,9 @@ def check_line(path, number, line, generated=False):
         local, _, domain = address.rpartition('@')
         if local.isdigit():
             continue  # a WhatsApp chat id, not an address
+        tld = domain.rsplit('.', 1)[-1]
+        if not re.fullmatch(r'[A-Za-z]{2,}', tld):
+            continue  # a package version such as piece-name@0.1.0, not an address
         if domain not in ALLOWED_DOMAINS and not address.endswith('.invalid'):
             note(path, number, 'email')
             break
