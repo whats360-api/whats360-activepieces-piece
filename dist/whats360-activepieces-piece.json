@@ -1,0 +1,223 @@
+{
+  "generated_from": "src/index.js",
+  "generated_at": "2026-12-16T11:31:28.197Z",
+  "package": "@whats360/piece-whats360",
+  "platform": "Activepieces",
+  "piece": {
+    "displayName": "Whats360",
+    "description": "WhatsApp order alerts through your own Whats360 account: send a text or media message, read the device status, and start a flow from a store order webhook.",
+    "logoUrl": "https://raw.githubusercontent.com/whats360-api/whats360-activepieces-piece/main/assets/whats360-logo.png",
+    "categories": [
+      "COMMUNICATION",
+      "SALES_AND_CRM"
+    ],
+    "minimumSupportedRelease": "0.82.0",
+    "authors": [
+      "whats360"
+    ],
+    "auth": {
+      "type": "CUSTOM_AUTH",
+      "displayName": "Whats360 account",
+      "description": "### Where the two values come from\n\n1. Open https://whats360.live and sign in.\n2. **API token**: open the developer area of your account and copy the token.\n3. **Device ID**: open the devices page. The device ID is the short name of the device that\n   sends the messages, not its phone number.\n\nSaving the connection calls `GET /instances/status` once, so a wrong token or a device that is\nnot connected to WhatsApp is reported here instead of failing later inside a flow.",
+      "props": [
+        {
+          "name": "token",
+          "type": "SECRET_TEXT",
+          "displayName": "API token",
+          "required": true,
+          "description": "The token from the developer area of your Whats360 account."
+        },
+        {
+          "name": "instanceId",
+          "type": "SHORT_TEXT",
+          "displayName": "Device ID",
+          "required": true,
+          "description": "The device that sends the messages, as shown on the Whats360 devices page. It is a short name such as whats360user, not a phone number."
+        },
+        {
+          "name": "baseUrl",
+          "type": "SHORT_TEXT",
+          "displayName": "API base URL",
+          "required": false,
+          "description": "Keep the default unless Whats360 support asks you to change it."
+        }
+      ]
+    }
+  },
+  "actions": [
+    {
+      "name": "send_order_alert",
+      "displayName": "Send Order Alert",
+      "description": "Sends a WhatsApp order alert to the customer from your own Whats360 device.\n\nThe message is built from the template and the order fields. Placeholders:\n`{customer_name}`, `{order_id}`, `{order_total}`, `{currency}`, `{store_name}`, `{items}`.\nA placeholder with no value is replaced by nothing, never left visible to the customer.\n\nThis is the step to use after **New Order**: map the trigger fields into these fields.",
+      "props": [
+        {
+          "name": "to",
+          "type": "SHORT_TEXT",
+          "displayName": "Customer phone number",
+          "required": true,
+          "description": "The customer in international form, for example +20 100 000 0000."
+        },
+        {
+          "name": "customerName",
+          "type": "SHORT_TEXT",
+          "displayName": "Customer name",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "orderId",
+          "type": "SHORT_TEXT",
+          "displayName": "Order ID",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "orderTotal",
+          "type": "SHORT_TEXT",
+          "displayName": "Order total",
+          "required": false,
+          "description": "The number only, for example 250.00."
+        },
+        {
+          "name": "currency",
+          "type": "SHORT_TEXT",
+          "displayName": "Currency",
+          "required": false,
+          "description": "For example EGP or SAR."
+        },
+        {
+          "name": "storeName",
+          "type": "SHORT_TEXT",
+          "displayName": "Store name",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "items",
+          "type": "LONG_TEXT",
+          "displayName": "Items",
+          "required": false,
+          "description": "One line per item. Leave empty to leave the items out of the message."
+        },
+        {
+          "name": "template",
+          "type": "LONG_TEXT",
+          "displayName": "Message template",
+          "required": false,
+          "description": "Leave the default, or write your own with the placeholders above."
+        }
+      ]
+    },
+    {
+      "name": "send_text",
+      "displayName": "Send Text Message",
+      "description": "Sends a WhatsApp text message from your own Whats360 device.\n\n**Phone number**: the recipient in international form, for example `+20 100 000 0000`.\nSpaces, dashes and brackets are removed; a leading `00` is treated as `+`.\n\nThe step fails with a message that says what to fix when the token, the device or the\nphone number is wrong. It never retries on its own.",
+      "props": [
+        {
+          "name": "to",
+          "type": "SHORT_TEXT",
+          "displayName": "To (phone number)",
+          "required": true,
+          "description": "The recipient in international form, for example +20 100 000 0000."
+        },
+        {
+          "name": "message",
+          "type": "LONG_TEXT",
+          "displayName": "Message",
+          "required": true,
+          "description": "The text to send. Line breaks are kept."
+        }
+      ]
+    },
+    {
+      "name": "send_media",
+      "displayName": "Send Image, Video, Audio or Document",
+      "description": "Sends one media file from a public link through your own Whats360 device.\n\nThe link must be reachable from the internet without a sign-in: Whats360 downloads the file\nitself, so a private link fails on the Whats360 side.\n\nWhatsApp shows a text caption only if it is sent as a separate text message. Use\n**Send Text Message** straight after this step when you need a caption.",
+      "props": [
+        {
+          "name": "mediaType",
+          "type": "STATIC_DROPDOWN",
+          "displayName": "Media type",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "to",
+          "type": "SHORT_TEXT",
+          "displayName": "To (phone number)",
+          "required": true,
+          "description": "The recipient in international form, for example +20 100 000 0000."
+        },
+        {
+          "name": "mediaUrl",
+          "type": "SHORT_TEXT",
+          "displayName": "Media URL",
+          "required": true,
+          "description": "A public https link to the file."
+        }
+      ]
+    },
+    {
+      "name": "get_device_status",
+      "displayName": "Get Device Status",
+      "description": "Reads whether the connected Whats360 device is online.\n\nUse it before a batch of messages, or on a schedule, to stop a flow instead of letting every\nsend fail while the phone is offline.\n\nThe step returns the device ID, the connection state and the WhatsApp display name. It does\nnot return the device phone number, so a run log never carries an account number.",
+      "props": []
+    },
+    {
+      "name": "list_devices",
+      "displayName": "List Devices",
+      "description": "Lists the WhatsApp devices on the account with their connection state.\n\nUseful when you do not remember the device ID: the `id` field is the value the connection\nneeds. Phone numbers are left out of the result on purpose, so a run log never carries an\naccount number.",
+      "props": []
+    }
+  ],
+  "triggers": [
+    {
+      "name": "new_order",
+      "displayName": "New Order",
+      "description": "Starts the flow when a store posts an order to this trigger webhook URL.\n\nCopy the webhook URL from this step and add it as an order webhook in your store\n(Shopify, WooCommerce, Salla or any platform that can post JSON).\n\nThe trigger understands the common field names of those platforms and always returns the same\nfields: `order_id`, `customer_name`, `customer_phone`, `total`, `currency`, `store_name` and\n`items`. The untouched payload is under `raw`.\n\n**Shared secret**: fill it to require `?secret=...` (or the `x-whats360-secret` header) on every\ncall. Leave it empty to accept the webhook URL alone; the URL itself is unguessable.",
+      "type": "WEBHOOK",
+      "props": [
+        {
+          "name": "sharedSecret",
+          "type": "SHORT_TEXT",
+          "displayName": "Shared secret (optional)",
+          "required": false,
+          "description": "When set, a call without the same secret is ignored."
+        },
+        {
+          "name": "ignoreRepeatedOrders",
+          "type": "CHECKBOX",
+          "displayName": "Ignore a repeated order",
+          "required": false,
+          "description": "On: an order ID that already started this flow is dropped, so a webhook the store sends twice does not send two messages. Off: every call starts the flow."
+        }
+      ],
+      "sampleData": {
+        "order_id": "TEST-1001",
+        "customer_name": "Test Customer",
+        "customer_phone": "201000000000",
+        "total": "250.00",
+        "currency": "EGP",
+        "store_name": "Test Store",
+        "items": "1 x Test product",
+        "received_at": "2026-01-01T10:00:00.000Z",
+        "raw": {
+          "order_number": "TEST-1001",
+          "total_price": "250.00",
+          "currency": "EGP",
+          "customer": {
+            "first_name": "Test",
+            "last_name": "Customer",
+            "phone": "201000000000"
+          },
+          "line_items": [
+            {
+              "title": "Test product",
+              "quantity": 1
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
