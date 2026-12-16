@@ -23,8 +23,8 @@
 | --- | --- | --- |
 | البناء والاختبار الحي | تم — 10/10 فحوص حية على الـAPI الحقيقي، و12/12 اختبار وحدة | 16 ديسمبر 2026، 1:37 م |
 | الرفع على GitHub | تم — 8 commits، 62 ملف | 16 ديسمبر 2026، 1:38 م |
-| النشر على npm | تم الإرسال — الحزمة **staged** عند npm وجاري المعالجة (رسالة npm: «Your package is being processed and may take a few minutes to become available») | 16 ديسمبر 2026، 1:48 م |
-| ظهور الحزمة على npm | لسه مش ظاهرة: GET بيرجع 404، وبحث `maintainer:whats360` بيرجع n8n-nodes-notivane بس (آخر فحص 1:52 م) | — |
+| النشر على npm | **تم ونشرت** — `@whats360/piece-whats360@0.1.0` هي latest على npm | 16 ديسمبر 2026، 1:50:42 م |
+| ظهور الحزمة على npm | ظاهرة: الـregistry بيرجع 200، و`npm i @whats360/piece-whats360` نجح في مجلد نضيف والحزمة اتحمّلت واشتغلت (5 actions + 1 trigger) | 16 ديسمبر 2026، 1:54 م |
 
 ### المستودع
 
@@ -121,3 +121,16 @@ rm -f /tmp/npmrc
 ```
 
 قبل النشر: لازم إصدار جديد في package.json (npm بيرفض إعادة نشر نفس الإصدار)، والبوابة لازم تعدّي على الـtarball.
+
+### الحزمة لايف — 1:54 م
+
+| الحقل | القيمة |
+| --- | --- |
+| الحزمة | https://www.npmjs.com/package/@whats360/piece-whats360 |
+| الـregistry | https://registry.npmjs.org/@whats360/piece-whats360 — HTTP 200 |
+| الإصدار | 0.1.0 (latest) |
+| وقت النشر | 16 ديسمبر 2026، 1:50:42 م (2026-12-16T11:50:42Z) |
+| التحميل | https://registry.npmjs.org/@whats360/piece-whats360/-/piece-whats360-0.1.0.tgz |
+| shasum | 98de9d481b57fb7478e571ee5de25fe63b10e2b4 — نفس بصمة الـtarball المبني والمفحوص |
+| اختبار التثبيت | `npm i @whats360/piece-whats360` في مجلد نضيف، وبعدها `require` للحزمة: Whats360، 5 actions (send_order_alert, send_text, send_media, get_device_status, list_devices) و1 trigger (new_order) |
+| ملاحظة | npm بيسجّل إصدار تقني `0.0.0-stage` في القايمة، ده إصدار المعالجة الداخلي بتاعه، مش إصدار منشور |
